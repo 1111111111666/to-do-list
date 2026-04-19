@@ -1,0 +1,95 @@
+/* Общий фон всей страницы */
+body { 
+    font-family: Arial; 
+    margin: 0;
+    padding: 0;
+    background-color: #e0e7ff;  /* голубоватый фон вокруг карточки */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Карточка (белый блок посередине) */
+.card {
+    background-color: white;
+    max-width: 600px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 24px;        /* скруглённые углы */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);  /* тень */
+}
+
+/* Заголовок */
+h1 {
+    margin-top: 0;
+    text-align: center;
+}
+
+/* Стили для задач */
+.task { 
+    padding: 10px; 
+    border-bottom: 1px solid #eee; 
+    display: flex; 
+    gap: 10px; 
+    align-items: center;
+}
+
+.task form { 
+    margin: 0; 
+}
+
+/* Кнопки */
+button {
+    cursor: pointer;
+    background-color: rgb(208, 212, 254);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: rgb(180, 185, 230);
+}
+
+/* Форма добавления задачи */
+.task-input {
+    margin: 20px auto 20px auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.task-input input {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.task-input input:focus {
+    outline: none;
+    border-color: rgb(208, 212, 254);
+    box-shadow: 0 0 0 2px rgba(208, 212, 254, 0.3);
+}
+
+.task-input button {
+    padding: 8px 16px;
+}
+
+hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+/* Текст выполненной задачи */
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}

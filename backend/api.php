@@ -39,8 +39,42 @@ elseif ($action === 'delete') {
     
     header('Location: ../frontend/index.php');
 }
+// ========== НОВОЕ: ГЕНЕРАЦИЯ ЗАДАЧИ ==========
+elseif ($action === 'generate') {
+ 
+    $generatedText = generateRandomTask();  
+    
+    if ($generatedText !== '') {
+        $stmt = $pdo->prepare("INSERT INTO notes (note_body) VALUES (?)");
+        $stmt->execute([$generatedText]);
+    }
+    
+    header('Location: ../frontend/index.php');
+}
 
 // ========== Если действие не распознано ==========
 else {
     header('Location: ../frontend/index.php');
 }
+
+function generateRandomTask(): string {
+    $tasks = [
+        "Купить продукты",
+        "Позвонить маме",
+        "Сделать зарядку",
+        "Почитать книгу",
+        "Выучить PHP",
+        "Помыть посуду",
+        "Полить цветы",
+        "Сходить на прогулку",
+        "Убраться в комнате",
+        "Написать план на неделю",
+        "Выпить стакан воды",
+        "Сделать доброе дело",
+        "Посмотреть полезное видео",
+        "Написать кому-то приятное сообщение",
+        "Помедитировать 5 минут"
+    ];
+    return $tasks[array_rand($tasks)];
+}
+?>

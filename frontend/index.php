@@ -8,16 +8,21 @@
 <body>
     <div class="card">
         <h1>📝 Todo List</h1>
-
-        <!-- Форма добавления -->
-        <form class="task-input" method="POST" action="../backend/api.php">
-            <input type="hidden" name="action" value="add">
-            <input type="text" name="text" placeholder="Новая задача..." required>
-            <button type="submit">➕ Добавить</button>
-        </form>
-
+        <div class="page-input">
+            <!-- Форма добавления (поле + кнопка Добавить) -->
+            <form class="task-form" method="POST" action="../backend/api.php">
+                <input type="hidden" name="action" value="add">
+                <input type="text" name="text" placeholder="Новая задача..." required>
+                <button type="submit">➕ Добавить</button>
+            </form>
+            
+            <!-- Отдельная форма для генерации -->
+            <form class="generate-form" method="POST" action="../backend/api.php">
+                <input type="hidden" name="action" value="generate">
+                <button type="submit" class="generate-btn">✨</button>
+            </form>
+        </div>
         <hr>
-
         <!-- Список задач -->
         <div id="task-list">
             <?php

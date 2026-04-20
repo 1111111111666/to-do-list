@@ -60,7 +60,6 @@ button:hover {
     font-size: 20px;
 }
 
-
 /* Форма добавления задачи */
 .task-input {
     margin: 20px auto 20px auto;
@@ -98,4 +97,57 @@ hr {
 .completed {
     text-decoration: line-through;
     color: gray;
+}
+/* Контейнер для всех элементов ввода */
+.page-input {
+    margin: 20px auto 20px auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Форма добавления задачи (занимает всё свободное место) */
+.task-form {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.task-form input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.task-form input[type="text"]:focus {
+    outline: none;
+    border-color: rgb(208, 212, 254);
+    box-shadow: 0 0 0 2px rgba(208, 212, 254, 0.3);
+}
+
+/* Кнопки внутри формы добавления */
+.task-form button {
+    padding: 8px 12px;
+}
+
+/* Форма генерации (фиксированная ширина) */
+.generate-form {
+    margin: 0;
+}
+
+.generate-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    padding: 8px 16px;
+    font-size: 18px;
+}
+
+.generate-btn:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46a0 100%);
+    transform: scale(1.02);
 }
